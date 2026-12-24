@@ -1,0 +1,28 @@
+{
+  "name": "codex-remote",
+  "version": "1.0.0",
+  "description": "Windows 远程连接、本机 App Server 诊断与独立移动端配对。",
+  "author": {
+    "name": "Codex Remote"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex Remote",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "shortDescription": "同步 Codex 项目名称，扫码直连与手机对话",
+    "longDescription": "Codex 启动后自动等待已配对的手机连接。默认同步全部本机 Codex 项目并开放五项工作区权限。在「打开配置」管理设备、权限和局域网或自选隧道。",
+    "developerName": "Codex Remote",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "打开 Codex Remote 配置面板",
+      "运行 Codex Remote 本地自测，无需手机",
+      "帮我为当前项目准备手机配对"
+    ]
+  }
+}

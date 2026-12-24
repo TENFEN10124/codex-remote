@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Remote · 连接控制台</title>
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/panel.css" />
+    <script src="/panel.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="screen" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="3" />
+        <path d="M12 17v4M8 21h8M7 8l2 2-2 2m5 0h4" />
+      </symbol>
+      <symbol id="qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M14 14h3v3h-3v4m7-7v3m-3 4h3v-1M6 6.5h1m10 0h1M6 17.5h1" />
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="3" />
+        <path d="M10 5h4m-3 14h2" />
+      </symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+        <circle cx="8.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20" />
+      </symbol>
+      <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18" /></symbol>
+      <symbol id="refresh" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13a9 9 0 0 1-15 6l-3-3m0 5v-5h5" />
+      </symbol>
+      <symbol id="lan" viewBox="0 0 24 24">
+        <path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0" />
+        <circle cx="12" cy="20" r="1" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 2l9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="time" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img class="logo" src="/icon.png" alt="" />Codex Remote
+        </div>
+        <div class="right">
+          <span id="panelBadge" class="status">正在连接面板</span><i></i
+          ><button class="quiet" id="exit">
+            <svg><use href="#power" /></svg>退出
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="heading">
+        <div>
+          <h1>连接控制台</h1>
+          <div class="path">
+            <svg><use href="#folder" /></svg><span id="path">尚未选择项目</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="settings">
+            <svg><use href="#sliders" /></svg>连接设置</button
+          ><button id="toggle"></button
+          ><button class="primary" id="pair">
+            <svg><use href="#qr" /></svg><span>扫码配对</span>
+          </button>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="cardtop">
+            <h2>
+              <svg><use href="#screen" /></svg>运行信息
+            </h2>
+            <span id="runtimeBadge" class="badge">未启动</span>
+          </div>
+          <dl>
+            <div>
+              <dt>本机名称</dt>
+              <dd id="host">—</dd>
+            </div>
+            <div>
+              <dt>系统平台</dt>
+              <dd id="platform">—</dd>
+            </div>
+            <div>
+              <dt>插件版本</dt>
+              <dd id="version">—</dd>
+            </div>
+            <div>
+              <dt>Codex 服务</dt>
+              <dd><span id="runtime" class="status">未启动</span></dd>
+            </div>
+            <div>
+              <dt>连接方式</dt>
+              <dd id="mode">—</dd>
+            </div>
+            <div>
+              <dt id="addressTitle">局域网地址</dt>
+              <dd id="address">—</dd>
+            </div>
+            <div>
+              <dt>本地端口</dt>
+              <dd>
+                <span id="port">—</span
+                ><button id="portEdit" class="mini" aria-label="修改端口" title="修改端口">
+                  <svg><use href="#sliders" /></svg>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>自动连接</dt>
+              <dd id="reconnect">等待配置</dd>
+            </div>
+            <div>
+              <dt>工作区权限</dt>
+              <dd id="access">只读</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="card devices">
+          <div class="cardtop">
+            <h2>
+              <svg><use href="#phone" /></svg>配对设备
+            </h2>
+            <span class="count" id="total">0 台</span>
+          </div>
+          <div class="empty" id="empty">
+            <svg class="art" viewBox="0 0 204 115" aria-hidden="true">
+              <g stroke="#253b56" stroke-dasharray="2 6">
+                <ellipse cx="103" cy="58" rx="94" ry="45" />
+                <ellipse cx="103" cy="58" rx="76" ry="35" />
+              </g>
+              <g fill="#131f32" stroke="#7bacdf" stroke-width="2">
+                <rect x="27" y="25" width="88" height="57" rx="7" />
+                <path d="M27 70h88M70 82v11M56 93h28" />
+                <path d="M44 40l8 8-8 8m15 0h11" />
+                <rect x="139" y="17" width="40" height="79" rx="8" />
+                <path d="M153 24h12m-10 65h8" />
+              </g>
+              <path d="M102 54h50" stroke="#a4ccff" stroke-dasharray="3 5" />
+              <circle cx="127" cy="54" r="15" fill="#92c4ff" stroke="none" />
+              <use href="#link" x="119" y="46" width="16" height="16" stroke="#101c30" stroke-width="2.3" />
+            </svg>
+            <h3>还没有配对设备</h3>
+            <p>打开手机端「设备」，扫描电脑上的二维码</p>
+            <button class="quiet blue" id="add">
+              <svg><use href="#qr" /></svg>添加设备
+            </button>
+          </div>
+          <div id="deviceList" class="deviceList"></div>
+          <details id="history">
+            <summary>
+              <svg><use href="#time" /></svg>已解绑记录 <span id="removedCount" class="count">0</span><b>›</b>
+            </summary>
+            <div id="removed"></div>
+          </details>
+        </section>
+      </div>
+      <footer>
+        <span
+          ><svg><use href="#shield" /></svg>端到端加密</span
+        ><span>仅支持局域网与自选隧道直连</span>
+      </footer>
+    </main>
+    <dialog id="config">
+      <form id="form">
+        <div class="modalhead">
+          <h2>连接设置</h2>
+          <button type="button" data-close class="quiet mini" aria-label="关闭设置">
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+        <div class="fields">
+          <div class="dirTitle">
+            <label for="projectSelect">主工作目录</label>
+            <button type="button" id="scan" class="quiet blue">重新识别</button>
+          </div>
+          <select id="projectSelect" aria-describedby="projectSummary"></select>
+          <div id="customProject" hidden>
+            <label for="workspace">自定义主目录</label>
+            <div class="dirTitle">
+              <input id="workspace" placeholder="本机项目文件夹的完整路径" autocomplete="off" />
+              <button type="button" id="loadProject" class="quiet blue">载入已有配置</button>
+            </div>
+          </div>
+          <div class="projectBox">
+            <label class="syncToggle"
+              ><input type="checkbox" id="autoProjects" />自动共享所有 Codex 项目</label
+            >
+            <p id="projectSummary" aria-live="polite"></p>
+            <ul id="projectList" aria-label="已识别的项目"></ul>
+          </div>
+          <p>
+            开启后，新项目也会共享给主目录的已配对设备。服务每 15
+            秒同步一次，设备角色和运行权限适用于全部项目。
+          </p>
+          <details id="manual">
+            <summary>额外固定共享的目录（可选）<b>›</b></summary>
+            <label for="extra">每行一个完整路径，移出 Codex 后仍保留共享</label>
+            <textarea
+              id="extra"
+              rows="2"
+              spellcheck="false"
+              placeholder="无需重复填写自动共享的目录"
+            ></textarea>
+          </details>
+          <div class="label">连接方式</div>
+          <div class="segments">
+            <button type="button" id="chooseLan">
+              <svg><use href="#lan" /></svg>局域网直连</button
+            ><button type="button" id="chooseTunnel">
+              <svg><use href="#link" /></svg>自选隧道
+            </button>
+          </div>
+          <div id="lanFields">
+            <label for="ip">本机 IPv4 地址</label
+            ><select id="ip"></select>
+            <p>选择与手机 Wi-Fi 同一网段的网卡。</p>
+          </div>
+          <div id="tunnelFields" hidden>
+            <label for="tunnels">隧道入口 · 每行一个</label
+            ><textarea
+              id="tunnels"
+              rows="3"
+              placeholder="https://home.example.com&#10;wss://work.example.com:9443/codex"
+              spellcheck="false"
+            ></textarea>
+            <p>请在自己的隧道工具中启用 WebSocket，转发至 <strong id="target"></strong>。默认路径为 /ws。</p>
+          </div>
+          <label for="portInput">本地端口</label
+          ><input id="portInput" type="number" required min="1" max="65535" />
+          <label class="syncToggle"
+            ><input type="checkbox" id="autoStart" />打开 Codex 时自动等待已配对设备连接</label
+          >
+          <p>
+            沿用已保存的局域网或自选隧道。关闭浏览器标签后仍在后台运行，点击「停止服务」可暂停到下次启动
+            Codex。
+          </p>
+          <details id="advanced">
+            <summary>工作区权限 <b>›</b></summary>
+            <div class="checks">
+              <label><input type="checkbox" id="write" />允许写入项目</label
+              ><label><input type="checkbox" id="historyFlag" />同目录历史会话</label
+              ><label><input type="checkbox" id="files" />导出目录下载</label>
+              <label><input type="checkbox" id="attachments" />会话图片与交付文件</label>
+              <label><input type="checkbox" id="queueFlag" />原会话排队</label>
+            </div>
+            <p>
+              勾选「会话图片与交付文件」后，操作员可以预览生成图片、读取回复引用的项目内常用文件（单个最多 4
+              MiB）。包括已开放的历史会话，请只在可信项目中启用。
+            </p>
+            <p>
+              开启「原会话排队」后，操作员可向被占用的会话追加消息。队列按原会话权限执行，可能超出插件只读沙箱。停止服务或撤销设备不会取消已入队消息。
+            </p>
+            <p>
+              操作员在只读沙箱中也能对话。勾选历史会话后，手机可查看各目录对应的电脑会话。五项权限默认开启，修改后随主目录保存，重启后仍有效。
+            </p>
+          </details>
+          <p id="locked" hidden>服务运行中。修改配置前请先停止服务。</p>
+        </div>
+        <div class="modalfoot">
+          <button type="button" data-close>取消</button
+          ><button type="submit" id="save" class="primary">保存设置</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="pairing">
+      <div class="modalhead">
+        <h2>
+          <svg><use href="#qr" /></svg>扫码配对
+        </h2>
+        <button data-close class="mini quiet" aria-label="关闭配对">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="columns">
+        <section>
+          <h3>连接入口</h3>
+          <div id="routes"></div>
+          <p id="routeHint"></p>
+        </section>
+        <div class="paper">
+          <p>用 Codex Remote 手机端扫码</p>
+          <div class="canvas">
+            <img id="image" hidden alt="手机配对二维码" /><strong id="expired">正在生成二维码…</strong>
+          </div>
+          <span id="countdown"></span>
+        </div>
+        <section>
+          <h3>设备授权</h3>
+          <div id="waiting">
+            <span class="status ok">等待手机扫码</span>
+            <p>扫码后，请核对两端显示的手机指纹，再确认授权范围。操作员可使用已开启的全部工作区权限。</p>
+          </div>
+          <div id="candidate" hidden>
+            <p>请与手机上的指纹核对</p>
+            <code id="fingerprint"></code> <label for="role">设备权限</label
+            ><select id="role">
+              <option value="viewer">只读 · 查看会话</option>
+              <option value="operator" selected>操作员 · 发送任务</option>
+            </select>
+            <div class="actions">
+              <button id="reject">拒绝</button><button id="allow" class="primary">确认授权</button>
+            </div>
+          </div>
+          <div class="paired">
+            <h3>已配对 <span id="pairedCount" class="count"></span></h3>
+            <div id="pairedList"></div>
+          </div>
+        </section>
+      </div>
+      <div class="modalfoot">
+        <button data-close>关闭</button
+        ><button class="primary" id="renew">
+          <svg><use href="#refresh" /></svg>刷新二维码
+        </button>
+      </div>
+    </dialog>
+    <dialog id="editRole">
+      <div class="modalhead"><h2>更改设备权限</h2></div>
+      <div class="fields">
+        <label id="roleCode" for="newRole"></label>
+        <select id="newRole">
+          <option value="viewer">只读 · 查看会话</option>
+          <option value="operator">操作员 · 发送和停止任务</option>
+        </select>
+        <p>更改会立即应用到这台设备在全部已登记目录中的后续请求。写入操作受工作区权限限制。</p>
+      </div>
+      <div class="modalfoot">
+        <button data-close>取消</button><button id="applyRole" class="primary">确认更改</button>
+      </div>
+    </dialog>
+    <dialog id="confirm">
+      <div class="modalhead"><h2 id="question"></h2></div>
+      <p id="explain"></p>
+      <div class="modalfoot">
+        <button data-close>取消</button><button class="danger" id="yes">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

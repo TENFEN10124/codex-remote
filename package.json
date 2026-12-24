@@ -1,0 +1,53 @@
+{
+  "name": "codex-remote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "workspaces": [
+    "apps/mobile"
+  ],
+  "scripts": {
+    "doctor": "node apps/desktop-agent/doctor.ts",
+    "agent": "node apps/desktop-agent/main.ts",
+    "mobile": "npm start -w apps/mobile",
+    "preview": "npm run web -w apps/mobile",
+    "pretest": "npm run plugin:build",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
+    "check": "tsc --noEmit && tsc --noEmit -p apps/mobile",
+    "bundle": "npm run export -w apps/mobile",
+    "plugin:build": "node scripts/plugin.mjs",
+    "plugin:zip": "node scripts/plugin-zip.mjs",
+    "demo": "node scripts/demo.ts",
+    "release": "node scripts/release.mjs",
+    "format": "prettier --write apps/desktop-agent/*.ts apps/mobile/*.{ts,tsx} apps/mobile/src/*.{ts,tsx} packages/**/*.ts scripts/*.{ts,mjs} tests/*.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.5.0",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@scure/base": "^2.0.0",
+    "marked": "18.0.10",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.3",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.5",
+    "@types/ws": "^8",
+    "esbuild": "0.28.2",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.7.0",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.21",
+    "css-what": "8.1.0",
+    "plist": "5.0.1"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "palette": {
+    "canvas": "#151517",
+    "panel": "#252528",
+    "input": "#2d2d31",
+    "border": "#353638",
+    "text": "#e8e8ed",
+    "secondary": "#adb2b8",
+    "placeholder": "#8b9098",
+    "accent": "#6ea8ff",
+    "primary": "#4d93f8",
+    "added": "#7EE787",
+    "removed": "#FF7B72",
+    "addedBg": "#1f3327",
+    "chip": "#232324",
+    "warm": "#FFA657"
+  },
+  "labels": {
+    "sessions": "会话列表",
+    "devices": "设备管理",
+    "settings": "设置",
+    "newChat": "新对话",
+    "search": "搜索会话",
+    "chooseSpace": "选择工作区",
+    "chooseDevice": "选择设备",
+    "pin": "置顶会话",
+    "unpin": "取消置顶",
+    "more": "加载更多",
+    "scan": "扫码配对",
+    "send": "发送",
+    "sending": "发送中…",
+    "stop": "停止",
+    "refresh": "刷新",
+    "latest": "回到底部",
+    "empty": "暂无会话",
+    "placeholder": "输入消息…",
+    "close": "关闭",
+    "running": "正在运行"
+  }
+}

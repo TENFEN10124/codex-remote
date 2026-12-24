@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.expo/
+*.log
+.env*
+*.sqlite*
+*.db*
+*.key
+*.pem
+*.jks
+android/
+ios/
+*.tsbuildinfo
+*.tgz
+.local/
+*.apk
+*.aab
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+*.idsig
+*.zip
+plugins/codex-remote/bin/
+# Legacy prototype images
+/docs/connect.png
+/docs/turn.png

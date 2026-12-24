@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Codex Remote",
+    "slug": "codex-remote",
+    "scheme": "codexremote",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "dev.codexremote.client",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "通过局域网直接连接已配对的电脑。",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "dev.codexremote.client",
+      "backgroundColor": "#151517",
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "versionCode": 15,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "monochromeImage": "./assets/adaptive.png",
+        "backgroundColor": "#090909"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "扫描电脑端的一次性配对二维码",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-dev-client",
+      "./withLan.cjs",
+      "./withLaunchIcon.cjs"
+    ],
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/brand.png"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

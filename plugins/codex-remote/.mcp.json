@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "codex-remote-settings": {
+      "command": "node",
+      "cwd": "./",
+      "args": ["./bin/settings.mjs"]
+    }
+  }
+}
